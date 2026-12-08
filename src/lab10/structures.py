@@ -112,6 +112,4 @@ if __name__ == "__main__":
 
     print("Скобочная последовательность")
     for text in ["([]{})", "([)]", "((", "", "a(b)c", ")("]:
-        print(f"{text} -> {is_balanced(text)}")
-
-        
+        print(f"{text} -> {is_balanced(text)}")   

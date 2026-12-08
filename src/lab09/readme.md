@@ -58,6 +58,7 @@ def save_students(path: str | Path, students: list[dict]) -> None:
     write_csv(rows, path, header=STUDENT_FIELDS)
 ```
 
+
 ### CRUD
 `add_student` (валидирует запись и дописывает в конец),`list_students(path, sort_by=None)` (`sort_by` может быть `None`, `"fio"` или `"gpa"`, иначе `ValueError`), `find_students` (поиск подстроки в ФИО без учёта регистра), `remove_student` (удаляет **все** записи с таким ФИО, возвращает их количество), `update_student(path, fio, **fields)` (обновляет поля **первой** записи с таким ФИО, неизвестное поле - `KeyError`, результат валидируется, возвращает `True`/`False`). Расположен в `src/lab09/group.py`.
 
