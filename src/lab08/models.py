@@ -106,17 +106,26 @@ def student_to_dict(rec: dict) -> dict:
     return {k: rec[k] for k in STUDENT_FIELDS}
 
 
+
 def student_from_dict(d: dict) -> dict:
-    """Десериализация: ровно нужные ключи → validate → gpa как float."""
+    """Десериализация: ровно нужные ключи → gpa как float → validate."""
     if type(d) is not dict:
         raise TypeError(f"student_from_dict: ожидался dict, получено {d!r}")
+
     missing = [k for k in STUDENT_FIELDS if k not in d]
     if missing:
         raise ValueError(f"student_from_dict: отсутствуют ключи {missing}")
-    rec = {k: d[k] for k in STUDENT_FIELDS}          # берём ровно нужные — лишние отсекаем
+
+    rec = {k: d[k] for k in STUDENT_FIELDS}
+
+    try:
+        rec["gpa"] = float(rec["gpa"])
+    except (ValueError, TypeError):
+        raise ValueError(f"gpa: ожидалось число, получено {rec['gpa']!r}")
+
     validate_student(rec)
-    rec["gpa"] = float(rec["gpa"])
     return rec
+
 
 
 # ---------- ★ update_student ----------
